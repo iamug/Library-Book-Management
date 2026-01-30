@@ -10,7 +10,7 @@ import { PickFromObject } from 'src/shared/utils/index.utils';
 
 @Injectable()
 export class BooksService {
-  constructor(readonly booksRepository: BooksRepository) {}
+  constructor(private readonly booksRepository: BooksRepository) {}
 
   async create(input: CreateBookDto) {
     await ServiceInputValidatorDto(CreateBookDto, input);
@@ -51,8 +51,8 @@ export class BooksService {
     if (similarBook && similarBook._id.toString() !== id) throw new Error('Book with isbn already exists.');
     let updateInput: Partial<Book> = PickFromObject(data, ['author', 'category', 'title', 'isbn']);
 
-    const updatedUser = await this.booksRepository.update(id, updateInput);
-    return new BookResponse(updatedUser);
+    const updatedBook = await this.booksRepository.update(id, updateInput);
+    return new BookResponse(updatedBook);
   }
 
   async remove(id: string) {

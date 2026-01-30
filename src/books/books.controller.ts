@@ -10,7 +10,7 @@ import { BookResponse } from './dto/book-response.dto';
 import { MessageResponseDto } from 'src/shared/dto/success-response.dto';
 
 @ErrorApiResponse()
-@ApiTags('books')
+@ApiTags('Books')
 @Controller('books')
 export class BooksController {
   constructor(private readonly booksService: BooksService) {}
